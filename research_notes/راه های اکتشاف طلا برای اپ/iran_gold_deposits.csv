@@ -1,0 +1,48 @@
+name_en,name_fa,lat,lon,type,belt,commodities,accuracy_m,source_url
+Muteh - Chah Khatun pit,موته - چاه خاتون,33.7014,50.7673,orogenic / intrusion-related (disputed),Sanandaj-Sirjan (central),Au,300,https://www.openstreetmap.org/way/458548358
+Kervian,کرویان,36.0769,46.0745,orogenic (shear zone),"Sanandaj-Sirjan (NW, Saqqez)",Au,300,https://jme.shahroodut.ac.ir/article_2052_be78331d92b1fc4065bafd268da6ad14.pdf
+Muteh - second pit,موته - کاواک دوم,33.6914,50.7259,orogenic / intrusion-related (disputed),Sanandaj-Sirjan (central),Au,500,https://www.openstreetmap.org/way/458548359
+Kabudan,کبودان,35.4271,57.9827,sulphide Au veins,Khaf-Kashmar-Bardaskan,"Au,Cu",500,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12972122/fullTextXML
+Meiduk,میدوک,30.4213,55.1683,porphyry Cu(-Au),Urumieh-Dokhtar (Kerman),"Cu,Au",500,https://www.openstreetmap.org/way/304158186
+Arabshah,عربشاه,36.3736,47.3078,"epithermal, Carlin-like",Takab (N Sanandaj-Sirjan),"Au,As,Sb",500,https://aag.scu.ac.ir/article_12709.html
+Hired,هیرد,31.9818,59.1973,reduced intrusion-related,Lut block,"Au,Sn",1000,https://www.openstreetmap.org/node/10799171171
+Taftan (Madofti),تفتان (مادوفتی),28.6725,60.9744,unknown (volcanic arc),Makran-Taftan arc,Au,1000,https://www.openstreetmap.org/node/12186666574
+Sungun,سونگون,38.697,46.6998,porphyry Cu-Mo(-Au),Alborz-Azerbaijan (Arasbaran),"Cu,Mo,Au",1000,https://www.openstreetmap.org/way/360616591
+Sarcheshmeh,سرچشمه,29.9517,55.8704,porphyry Cu-Mo(-Au),Urumieh-Dokhtar (Kerman),"Cu,Mo,Au",1000,https://www.openstreetmap.org/way/641561315
+Zarshuran,زرشوران,36.7109,47.1456,Carlin-like sediment-hosted,Takab (N Sanandaj-Sirjan),"Au,As,Sb,Hg",1500,https://www.openstreetmap.org/way/1444461918
+Muteh - Ghorom Ghorom,موته - قوروم قوروم,33.6897,50.71,orogenic / intrusion-related (disputed),Sanandaj-Sirjan (central),Au,1500,https://www.wikidata.org/wiki/Q26916339
+Muteh - Cheshmeh Dastar,موته - چشمه دستار,33.6911,50.7039,orogenic / intrusion-related (disputed),Sanandaj-Sirjan (central),Au,1500,https://www.wikidata.org/wiki/Q26896724
+Kuh-e Zar / Baghu (Damghan),کوه زر باغو (دامغان),35.4717,54.6439,intrusion-related,Torud-Chah Shirin,"Au,Cu",1500,https://www.wikidata.org/wiki/Q26939854
+South Qabaqloujeh,قبغلوجه جنوبی,36.1333,46.1,orogenic (shear zone),"Sanandaj-Sirjan (NW, Saqqez)",Au,1500,https://aag.scu.ac.ir/article_15848.html
+Aghdarreh,آق‌دره,36.6622,47.0314,Carlin-like sediment-hosted,Takab (N Sanandaj-Sirjan),"Au,As,Sb,Hg",2000,https://www.wikidata.org/wiki/Q26981488
+Muteh - Chah Bagh,موته - چاه باغ,33.6558,50.6067,orogenic / intrusion-related (disputed),Sanandaj-Sirjan (central),Au,2000,https://www.wikidata.org/wiki/Q26897788
+Sormeh,سورمه,32.7114,51.2408,unknown,Isfahan area,Au,2000,https://www.wikidata.org/wiki/Q26902912
+Kharapeh,خراپه,36.7064,45.2642,orogenic,"Sanandaj-Sirjan (NW, Piranshahr)",Au,2000,https://www.mindat.org/feature-3365.html
+Barika,باریکا,36.1917,45.6497,Au-rich VMS (sheared),"Sanandaj-Sirjan (NW, Sardasht)","Au,Ag,Zn,Pb,Sb",2000,https://www.mindat.org/locentry-857265.html
+Masjed Daghi,مسجد داغی,38.8778,45.9403,porphyry Cu-Au with epithermal Au veins,Alborz-Azerbaijan (Arasbaran),"Cu,Au",2000,https://content.scirp.org/pdf/ojg_2017081414570687.pdf
+Taknar I,تکنار,35.3639,57.7597,VMS,Khaf-Kashmar-Bardaskan,"Cu,Zn,Au,Ag",2000,https://mrdata.usgs.gov/vms/show-vms.php?rec_id=1011
+Mivehrud,میوه‌رود,38.5658,46.2243,skarn / polymetallic with Au anomaly,Alborz-Azerbaijan (Arasbaran),"Au,Ag,Cu,Mo,W,Bi,Sb",2500,https://doi.org/10.22071/gsj.2010.56986
+Zavarian,زواریان,34.45,50.3833,epithermal,"Urumieh-Dokhtar (Qom, Salafchegan)",Au,3000,https://conf.ui.ac.ir/cnf_papers/segi/articleFiles2/HN-02670251_FT_180711144422.doc
+Gandy,گندی,35.3333,54.6333,epithermal,Torud-Chah Shirin,"Au,Ag,Pb,Zn",4000,https://mysite.science.uottawa.ca/khattori/Shamanian-econ-geol.pdf
+Zaglic (Zailik),زگلیک / زایلیک,38.4389,47.3497,epithermal veins,Alborz-Azerbaijan (Arasbaran),Au,4000,https://doi.org/10.22067/econg.2025.1138
+Sari Gunay (Dashkasan),ساری‌گونای (داشکسن),35.2,48.0833,epithermal,Sanandaj-Sirjan margin (Qorveh),"Au,As,Sb",5000,https://conf.ui.ac.ir/cnf_papers/segi/articleFiles2/HN-02670251_FT_180711144422.doc
+Zefreh,زفره,32.9083,52.15,unknown (Au in mineralised samples),Urumieh-Dokhtar (NE Isfahan),Au,5000,https://conf.ui.ac.ir/cnf_papers/segi/articleFiles2/HN-00390019_FT_180609141300.doc
+Latala,لاطلا,30.4423,55.1848,polymetallic vein,Urumieh-Dokhtar (Kerman),"Au,Ag,Cu,Pb,Zn",5000,https://data.gov.ir/dataset/b920be3c-7c77-41ec-a174-2d7f5f5aec81/resource/dffa4fd3-e3e5-458c-a8ed-a9af0c96b0ce/download/1.doc
+Kuh-e Zar (Torbat-e Heydarieh),کوه زر تربت حیدریه,35.3444,58.9036,IOCG (specularite-Au),Khaf-Kashmar-Bardaskan,"Au,Cu,Fe",5000,https://www.mindat.org/feature-34014.html
+Hamech,همچ,32.4042,58.9417,porphyry / epithermal prospect,Lut block,"Cu,Au,Pb,Zn",6500,https://doi.org/10.22067/econg.v10i1.62625
+Mazraeh,مزرعه,38.6333,47.0667,skarn Cu-Fe-Au,Alborz-Azerbaijan (Arasbaran),"Cu,Fe,Au",7500,https://doi.org/10.22067/econg.v12i1.73242
+Kale Kafi,کالکافی,33.5358,54.5444,porphyry Cu-Mo-Au,Urumieh-Dokhtar (Anarak),"Cu,Mo,Au",8000,https://mrdata.usgs.gov/porcu/show-porcu.php?rec_id=309
+Maherabad,ماهرآباد,32.4829,58.8922,porphyry Cu-Au,Lut block,"Cu,Au",8000,https://ijcm.du.ac.ir/article_940_76d9cab95c06238a604b6261d583a969.pdf
+Glojeh,گلوجه,37.0108,48.3072,epithermal polymetallic,Tarom-Hashtjin,"Au,Ag,Cu,Pb,Zn",10000,"https://en.wikipedia.org/wiki/Golojeh,_Zanjan"
+Nabijan,نبیجان,38.7583,46.925,unknown,Alborz-Azerbaijan (Arasbaran),Au,11000,https://ijp.ui.ac.ir/article_21955_8b4f37db26c4834ec149b41825e2b953.pdf
+Hizejan-Sharafabad,هیزه‌جان - شرف‌آباد,38.631,46.4052,epithermal veins,Alborz-Azerbaijan (Arasbaran),Au,20000,https://content.scirp.org/pdf/ojg_2016041915345719.pdf
+Takab occurrence,تکاب,36.49863,47.05128,unknown,Takab (N Sanandaj-Sirjan),Au,30000,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10206920
+Zarkouh,زرکوه,35.66531,53.66782,unknown,Central Iran / Semnan,Au,30000,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10303942
+Shiz,شیز,36.23195,46.26799,unknown (old working),Takab / Saqqez,Au,30000,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10304383
+Hosseinabad,حسین‌آباد,33.76546,49.1012,unknown,Sanandaj-Sirjan (Arak),"Au,W",30000,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10231032
+Astaneh,آستانه,33.88205,49.43449,intrusion-related,Sanandaj-Sirjan (Arak),Au,30000,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10182641
+Revesht,روشت,33.69876,49.25119,unknown,Sanandaj-Sirjan (Arak),"Cu,Au,W",30000,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10134422
+Nukan,نوکان,36.54851,59.28429,unknown (old mine),NE Iran,"Au,Pb,Ag,Zn",30000,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10208322
+Dehmollah,ده‌ملا,36.28186,54.7678,unknown (old mine),Alborz (Shahrud),"Cu,Au",30000,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10134238
+Dizejin,دیزجین,36.6319,49.21794,unknown,Tarom-Hashtjin,"Cu,Au",30000,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10279833
+Qaleh Zari,قلعه زری,31.8321,59.00095,IOCG vein,Lut block,"Cu,Au,Ag",30000,https://mrdata.usgs.gov/mrds/show-mrds.php?dep_id=10231076

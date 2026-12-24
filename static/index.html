@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نقشهٔ ساختاری رادار</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b62'/%3E%3Cpath d='M6 25L14 9l5 9 3-5 5 12z' fill='%23ffc83d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="panel">
+  <header>
+    <h1>نقشهٔ ساختاری رادار</h1>
+    <p>گسل‌ها و شکستگی‌ها از تصاویر رایگان SAR، برای کمک به اکتشاف طلا</p>
+  </header>
+
+  <section>
+    <h2>محدوده</h2>
+    <div class="row">
+      <button id="draw" class="ghost" type="button">رسم کادر روی نقشه</button>
+      <select id="presets" aria-label="محدوده‌های نمونه">
+        <option value="">محدوده‌های نمونه</option>
+        <option value="50.60,33.60,50.78,33.75">موته، اصفهان</option>
+        <option value="47.35,36.58,47.55,36.75">زرشوران، تکاب</option>
+        <option value="33.69,24.98,33.89,25.16">برامیه، مصر</option>
+      </select>
+    </div>
+    <form id="goto" class="row">
+      <label class="grow">مرکز (عرض، طول)<input id="center" dir="ltr" inputmode="decimal" placeholder="33.68, 50.69" autocomplete="off"></label>
+      <label>ضلع (km)<input id="side" type="number" min="4" max="50" value="18"></label>
+      <button class="ghost" type="submit">ثبت</button>
+    </form>
+    <p id="area" class="hint">هنوز محدوده‌ای انتخاب نشده. هر ضلع بین ۴ تا ۵۰ کیلومتر.</p>
+  </section>
+
+  <section>
+    <h2>تحلیل</h2>
+    <fieldset class="seg" id="quality">
+      <legend>تعداد گذر ماهواره در هر جهت</legend>
+      <label><input type="radio" name="q" value="fast"><span>سریع ۴</span></label>
+      <label><input type="radio" name="q" value="standard" checked><span>معمولی ۸</span></label>
+      <label><input type="radio" name="q" value="precise"><span>دقیق ۱۴</span></label>
+    </fieldset>
+    <label class="check"><input type="checkbox" id="alteration"><span>شواهد دگرسانی هم اضافه شود<small>رس و اکسید آهن از تصویر نوری Sentinel-2؛ راداری نیست</small></span></label>
+    <details>
+      <summary>تنظیمات بیشتر</summary>
+      <label class="check"><input type="checkbox" id="exposure" checked><span>کم‌اثر کردن دشت‌ها<small>جاده و مرز مزرعه در دشت، خطوارهٔ کاذب می‌سازد</small></span></label>
+      <label class="line">کمینهٔ طول خطواره<input id="minlen" type="number" min="500" max="5000" step="100" value="1000"><i>متر</i></label>
+      <label class="line">امتداد مساعد<input id="strike" type="number" min="0" max="180" placeholder="همه"><i>درجه از شمال</i></label>
+      <label class="line">وزن دگرسانی<input id="weight" type="number" min="10" max="90" step="5" value="40"><i>درصد</i></label>
+    </details>
+    <button id="run" class="primary" type="button" disabled>شروع تحلیل</button>
+    <div id="progress" hidden><div class="bar"><b></b></div><p role="status"></p></div>
+    <p id="error" class="note bad" role="alert" hidden></p>
+  </section>
+
+  <section id="results" hidden>
+    <div id="warnings"></div>
+    <div class="stats" id="stats"></div>
+    <h2>متراکم‌ترین نقاط ساختاری</h2>
+    <p class="hint">امتیاز یعنی تراکم و تقاطع شکستگی‌ها نسبت به بقیهٔ همین کادر، نه احتمال وجود طلا. هر کادری یک نقطهٔ ۱۰۰ دارد، حتی اگر طلایی در آن نباشد.</p>
+    <ol id="targets"></ol>
+
+    <h2>لایه‌ها</h2>
+    <div id="layers"></div>
+    <label class="line">پررنگی لایه‌ها<input id="opacity" type="range" min="10" max="100" value="80"></label>
+
+    <h2>امتداد خطواره‌ها</h2>
+    <figure id="rose"></figure>
+
+    <h2>مقایسه با معادن ثبت‌شده</h2>
+    <button id="check" class="ghost" type="button">بررسی با پایگاه USGS</button>
+    <div id="checkout"></div>
+
+    <h2>دریافت خروجی</h2>
+    <div id="downloads" class="row wrap"></div>
+    <p id="sources" class="hint"></p>
+  </section>
+
+  <section id="historybox" hidden>
+    <h2>تحلیل‌های قبلی</h2>
+    <ul id="history"></ul>
+  </section>
+
+  <footer>
+    <strong>این برنامه طلا پیدا نمی‌کند؛ ساختار زمین را نشان می‌دهد.</strong>
+    <p>هیچ ماهواره‌ای طلا را مستقیم نمی‌بیند. رادار گسل‌ها و شکستگی‌هایی را نشان می‌دهد که طلای گرمابی گاهی کنارشان می‌نشیند.</p>
+    <p>امتیاز را روی ۸ منطقهٔ تصادفی در غرب آمریکا با ۳۵۲ معدن طلای ثبت‌شده آزمودیم. میانگین رتبهٔ معدن‌ها ۵۵٪ شد، در حالی که انتخاب تصادفی ۵۰٪ و پستی‌وبلندیِ تنها ۷۳٪ می‌دهد. پس امتیاز به‌تنهایی مبنای خرید زمین، حفاری یا سرمایه‌گذاری نیست.</p>
+    <p>از نقشه برای برنامه‌ریزی بازدید زمین‌شناس و نمونه‌برداری استفاده کنید. اکتشاف و حفاری به مجوز نیاز دارد.</p>
+  </footer>
+</aside>
+<main><div id="map"></div><div id="legend" hidden><span>امتیاز کم</span><i></i><span>زیاد</span></div></main>
+<script src="vendor/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

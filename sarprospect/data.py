@@ -47,6 +47,8 @@ warnings.filterwarnings("ignore", category=rasterio.errors.NotGeoreferencedWarni
 
 API = "https://planetarycomputer.microsoft.com/api"
 MRDS = "https://mrdata.usgs.gov/services/wfs/mrds"
+MRDS_COPY = ("https://services.arcgis.com/v01gqwM5QqNysAAi/ArcGIS/rest/services/"
+             "Mineral_Resources_Data_System_MRDS_Compact_Version/FeatureServer/0/query")
 UA = {"User-Agent": "sar-prospect/0.1"}
 PAD_M = 1500.0  # extra margin so filters have no edge effects inside the AOI
 MIN_SIDE_KM, MAX_SIDE_KM = 4.0, 50.0
@@ -126,11 +128,11 @@ def make_grid(bbox) -> Grid:
 
 
 # ---------------------------------------------------------------- STAC
-def _request(method, url, **kw):
+def _request(method, url, tries=4, timeout=40, **kw):
     err = None
-    for i in range(4):
+    for i in range(tries):
         try:
-            r = httpx.request(method, url, headers=UA, timeout=40, follow_redirects=True, **kw)
+            r = httpx.request(method, url, headers=UA, timeout=timeout, follow_redirects=True, **kw)
             if r.status_code in (429, 500, 502, 503, 504):
                 raise httpx.HTTPError(f"HTTP {r.status_code}")
             r.raise_for_status()
@@ -141,7 +143,8 @@ def _request(method, url, **kw):
                 break
             if isinstance(e, httpx.ConnectError) and i == 2:
                 raise Offline("اتصال اینترنت برقرار نیست یا سرور داده در دسترس نیست. اتصال را بررسی کنید و دوباره شروع کنید؛ داده‌های کامل‌شده ذخیره مانده‌اند.") from e
-            time.sleep(1.5 * 2 ** i)
+            if i < tries - 1:
+                time.sleep(1.5 * 2 ** i)
     raise DataError(f"ارتباط با سرور داده برقرار نشد: {err}")
 
 
@@ -462,9 +465,42 @@ def cached(cache_dir: Path, name, grid, params, loader, tick):
 
 # ---------------------------------------------------------------- known occurrences
 def known_gold(bbox):
-    """Gold records of the USGS MRDS database inside a lon/lat box."""
+    """Gold records of the USGS MRDS database inside a lon/lat box.
+
+    The copy USGS keeps on ArcGIS Online is asked first: the original server is often down.
+    """
+    try:
+        return _mrds_copy(bbox)
+    except Offline:
+        raise
+    except (DataError, ValueError, KeyError):
+        return _mrds_original(bbox)
+
+
+def _mrds_copy(bbox):
+    out, offset = [], 0
+    while True:
+        d = _request("GET", MRDS_COPY, tries=2, timeout=20, params={
+            "where": "CODE_LIST LIKE '%AU%'", "geometry": ",".join(f"{v:.5f}" for v in bbox),
+            "geometryType": "esriGeometryEnvelope", "spatialRel": "esriSpatialRelIntersects",
+            "inSR": 4326, "outSR": 4326, "outFields": "SITE_NAME,DEV_STAT,URL,CODE_LIST",
+            "orderByFields": "OBJECTID", "resultOffset": offset, "f": "geojson"}).json()
+        feats = d["features"]        # an error reply has no features: KeyError, then the original server
+        for f in feats:
+            p, (lon, lat) = f["properties"], f["geometry"]["coordinates"][:2]
+            codes = (p["CODE_LIST"] or "").split()
+            if "AU" in codes:
+                out.append({"lat": lat, "lon": lon, "name": (p["SITE_NAME"] or "").strip(),
+                            "status": p["DEV_STAT"] or "", "commodities": codes, "url": p["URL"] or ""})
+        more = d.get("exceededTransferLimit") or d.get("properties", {}).get("exceededTransferLimit")
+        if not more or not feats:
+            return out
+        offset += len(feats)
+
+
+def _mrds_original(bbox):
     import re
-    r = _request("GET", MRDS, params={
+    r = _request("GET", MRDS, tries=2, timeout=20, params={
         "service": "WFS", "version": "1.1.0", "request": "GetFeature", "typeName": "mrds",
         "maxFeatures": "3000", "bbox": ",".join(f"{v:.5f}" for v in bbox)})
     out = []

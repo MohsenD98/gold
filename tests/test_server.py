@@ -133,3 +133,20 @@ def test_offline_fails_fast_with_a_clear_message(monkeypatch):
     with pytest.raises(D.Offline, match="اینترنت"):
         D._s1_scene({"id": "x", "assets": {}}, D.make_grid(BBOX))
     assert len(calls) == 3
+
+
+def test_known_gold_falls_back_to_the_original_server(monkeypatch):
+    gml = ("<x><gml:featureMember><gml:pos>35.7 -115.6</gml:pos><ms:site_name>Old</ms:site_name>"
+           "<ms:code_list> AG AU</ms:code_list></gml:featureMember></x>")
+    good = {"features": [
+        {"geometry": {"coordinates": [-115.6, 35.7]}, "properties": {"SITE_NAME": "A", "DEV_STAT": None, "URL": "", "CODE_LIST": " AU"}},
+        {"geometry": {"coordinates": [-115.6, 35.7]}, "properties": {"SITE_NAME": "B", "DEV_STAT": "", "URL": "", "CODE_LIST": " CAUX"}}]}
+
+    class Reply:
+        def __init__(self, body): self.body, self.text = body, gml
+        def json(self): return self.body
+    replies = {D.MRDS_COPY: Reply(good), D.MRDS: Reply(None)}
+    monkeypatch.setattr(D, "_request", lambda m, url, **k: replies[url])
+    assert [s["name"] for s in D.known_gold((0, 0, 1, 1))] == ["A"]
+    replies[D.MRDS_COPY] = Reply({"error": {"code": 400}})
+    assert [s["name"] for s in D.known_gold((0, 0, 1, 1))] == ["Old"]

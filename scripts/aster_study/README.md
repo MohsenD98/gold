@@ -18,3 +18,7 @@ large Carlin-like deposits (0.16 and 0.17), so a low score does not mean there i
 Order: `aster_get.py`, `feat.py`/`learn2.py` (tuning), `blind.py` + `blind_eval.py` (first blind test),
 `blind2.py` + `blind2_eval.py` (second), `scar.py`, `iran.py` + `iran_eval.py`. Paths are hard-coded, the first argument is a working
 folder, and scikit-learn is needed. The downloaded data (270 MB) stays in `data/aster_study`, outside git.
+
+`model.json` holds the final model (25 coefficients, trained on all 44 areas), so scoring needs neither
+scikit-learn nor the training data. It was built on the 20 m grid with boxes of about 20 km; larger boxes
+are untested, and the ranks it uses are relative to the box.

@@ -1,0 +1,118 @@
+{
+ "name": "relief + ASTER logistic model",
+ "trained_on": "44 areas of 0.2 x 0.2 degrees, arid western US, USGS MRDS gold sites",
+ "formula": "score = 1/(1+exp(-(intercept + sum(coef[f] * rank[f]))))",
+ "inputs": "rank[f] is the percentile rank (0..1) of feature f inside the study box, on a 100 m grid",
+ "feature_code": "scripts/aster_study/blind.py build() and aster_get.py",
+ "meaning": "relative favourability inside one box, NOT a probability of gold",
+ "intercept": -3.617429,
+ "coef": {
+  "relief500": 0.267871,
+  "relief2k": 0.569512,
+  "slope": 0.383234,
+  "elev": 0.946621,
+  "tpi500": -0.43303,
+  "tpi2k": 0.149909,
+  "expo": 1.185345,
+  "kao_alun": -0.994103,
+  "kao_alun_hi": -0.885949,
+  "sericite": -0.612938,
+  "sericite_hi": 0.768116,
+  "carb_chl": 0.989846,
+  "carb_chl_hi": -0.029929,
+  "mgoh": -0.772763,
+  "mgoh_hi": 0.674959,
+  "b4_b6": -0.101595,
+  "b4_b6_hi": 1.946704,
+  "b4": 1.164736,
+  "b4_hi": 0.679414,
+  "quartz": -0.264032,
+  "quartz_hi": 0.458719,
+  "carbonate": -0.170312,
+  "carbonate_hi": 0.198049,
+  "mafic": -0.08652,
+  "mafic_hi": 0.36251
+ },
+ "check_values": {
+  "Aghdarreh": {
+   "mean": 0.3691,
+   "p90": 0.6186
+  },
+  "Arabshah": {
+   "mean": 0.3606,
+   "p90": 0.6129
+  },
+  "Barika": {
+   "mean": 0.3085,
+   "p90": 0.5526
+  },
+  "Hired": {
+   "mean": 0.4188,
+   "p90": 0.819
+  },
+  "Kabudan": {
+   "mean": 0.4136,
+   "p90": 0.7312
+  },
+  "Kervian": {
+   "mean": 0.3055,
+   "p90": 0.5624
+  },
+  "Kharapeh": {
+   "mean": 0.4124,
+   "p90": 0.7092
+  },
+  "Kuh_e_Zar_Baghu_Damghan_": {
+   "mean": 0.3974,
+   "p90": 0.7919
+  },
+  "Masjed_Daghi": {
+   "mean": 0.3757,
+   "p90": 0.6218
+  },
+  "Meiduk": {
+   "mean": 0.4048,
+   "p90": 0.713
+  },
+  "Muteh_Chah_Bagh": {
+   "mean": 0.4243,
+   "p90": 0.8223
+  },
+  "Muteh_Chah_Khatun_pit": {
+   "mean": 0.4201,
+   "p90": 0.8081
+  },
+  "Muteh_second_pit": {
+   "mean": 0.4093,
+   "p90": 0.8214
+  },
+  "Sarcheshmeh": {
+   "mean": 0.4001,
+   "p90": 0.7295
+  },
+  "Sormeh": {
+   "mean": 0.4111,
+   "p90": 0.6646
+  },
+  "South_Qabaqloujeh": {
+   "mean": 0.3304,
+   "p90": 0.5753
+  },
+  "Sungun": {
+   "mean": 0.2973,
+   "p90": 0.4583
+  },
+  "Taftan_Madofti_": {
+   "mean": 0.334,
+   "p90": 0.5476
+  },
+  "Taknar_I": {
+   "mean": 0.4232,
+   "p90": 0.8191
+  },
+  "Zarshuran": {
+   "mean": 0.3663,
+   "p90": 0.7509
+  }
+ }
+}

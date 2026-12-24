@@ -150,3 +150,19 @@ def test_known_gold_falls_back_to_the_original_server(monkeypatch):
     assert [s["name"] for s in D.known_gold((0, 0, 1, 1))] == ["A"]
     replies[D.MRDS_COPY] = Reply({"error": {"code": 400}})
     assert [s["name"] for s in D.known_gold((0, 0, 1, 1))] == ["Old"]
+
+
+def test_dem_uses_90m_where_the_30m_release_has_a_hole(monkeypatch):
+    g = D.make_grid(BBOX)
+    half = np.full(g.shape, np.nan, "float32")
+    half[:, :100] = 30
+    have = {"cop-dem-glo-30": [1], "cop-dem-glo-90": [1]}
+    monkeypatch.setattr(D, "search", lambda name, bbox: have[name])
+    monkeypatch.setattr(D, "_dem_tile", lambda it, grid, name: half if name.endswith("30") else np.full(g.shape, 90, "float32"))
+    dem, src = D.load_dem(g, lambda f: None)
+    assert dem["dem"][0, 0] == 30 and dem["dem"][0, 200] == 90 and len(src) == 2
+    have["cop-dem-glo-30"] = []
+    assert (D.load_dem(g, lambda f: None)[0]["dem"] == 90).all()
+    have["cop-dem-glo-90"] = []
+    with pytest.raises(D.DataError):
+        D.load_dem(g, lambda f: None)

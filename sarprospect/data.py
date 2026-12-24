@@ -368,25 +368,34 @@ def load_palsar(grid, tick):
     return out, [{"source": "ALOS-2 PALSAR-2 mosaic", "band": "L", "look": "mosaic", "dates": years}]
 
 
-def _dem_tile(item, grid):
+def _dem_tile(item, grid, collection="cop-dem-glo-30"):
     """Elevation in metres, sent as two bytes: whole 40 m steps plus the remainder (0.16 m)."""
     try:
-        return crop("cop-dem-glo-30", item, grid, ("data",),
+        return crop(collection, item, grid, ("data",),
                     [("floor((data+500)/40)", 0, 255), ("(data+500)-40*floor((data+500)/40)", 0, 40)],
                     decode=lambda v: v[..., 0] * 40 + v[..., 1] * (40 / 255) - 500)[0]
     except Offline:
         raise
     except DataError:
-        return read("cop-dem-glo-30", item["assets"]["data"]["href"], grid, resampling=Resampling.bilinear)
+        return read(collection, item["assets"]["data"]["href"], grid, resampling=Resampling.bilinear)
 
 
 def load_dem(grid, tick):
-    items = search("cop-dem-glo-30", grid.bbox)
-    if not items:
-        raise DataError("برای این محدوده مدل ارتفاعی پیدا نشد (احتمالاً روی دریا است).")
-    got = _run({j: (lambda it=it: _dem_tile(it, grid)) for j, it in enumerate(items)}, tick, 2)
-    return {"dem": _mosaic([got[j] for j in sorted(got)])}, [
-        {"source": "Copernicus DEM GLO-30", "band": "-", "look": "-", "dates": []}]
+    """30 m elevation; the 90 m version fills tiles the 30 m release leaves out (e.g. NW Iran)."""
+    dem, sources = None, []
+    for res in (30, 90):
+        name = f"cop-dem-glo-{res}"
+        items = search(name, grid.bbox)
+        if items:
+            got = _run({j: (lambda it=it: _dem_tile(it, grid, name)) for j, it in enumerate(items)}, tick, 2)
+            part = _mosaic([got[j] for j in sorted(got)])
+            dem = part if dem is None else _mosaic([dem, part])
+            sources.append({"source": f"Copernicus DEM GLO-{res}", "band": "-", "look": "-", "dates": []})
+        if dem is not None and np.isnan(dem).mean() < 0.02:
+            break
+    if dem is None:
+        raise DataError("برای این محدوده مدل ارتفاعی پیدا نشد. شاید محدوده روی دریا باشد.")
+    return {"dem": dem}, sources
 
 
 def _s2_scene(item, grid):
